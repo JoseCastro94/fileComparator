@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Comparar Carpetas PROD vs DEV</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+</head>
+
+<body class="bg-gray-50 min-h-screen p-6">
+    <div class="max-w-6xl mx-auto">
+        <div class="bg-white shadow-xl rounded-2xl overflow-hidden">
+            <div class="px-6 py-5 border-b bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+                <h1 class="text-2xl md:text-3xl font-bold">Comparador de Archivos: PROD vs DEV</h1>
+                <p class="text-white/80 text-sm mt-1">Selecciona dos carpetas y detecta archivos nuevos, eliminados y
+                    modificados. La salida se prefija con la carpeta de destino.</p>
+            </div>
+
+            <div class="p-6 space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-4 border rounded-xl">
+                        <label class="block font-semibold text-gray-800 mb-2">Carpeta Producción (PROD)</label>
+                        <input type="file" id="prodFolder" webkitdirectory directory multiple
+                            class="block w-full text-sm text-gray-700 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-100 file:text-blue-700 hover:file:bg-blue-200" />
+                        <p id="prodCount" class="mt-2 text-xs text-gray-500">0 archivos seleccionados</p>
+                    </div>
+                    <div class="p-4 border rounded-xl">
+                        <label class="block font-semibold text-gray-800 mb-2">Carpeta Desarrollo (DEV)</label>
+                        <input type="file" id="devFolder" webkitdirectory directory multiple
+                            class="block w-full text-sm text-gray-700 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-green-100 file:text-green-700 hover:file:bg-green-200" />
+                        <p id="devCount" class="mt-2 text-xs text-gray-500">0 archivos seleccionados</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-6">
+                    <div class="p-4 border rounded-xl">
+                        <label class="block font-semibold text-gray-800 mb-2">Carpeta Salida (prefijo mostrado en
+                            resultados)</label>
+                        <input type="text" id="outputFolder"
+                            value=""
+                            class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                         <!-- WEBAPP_RECLAMOS_NG/02EJECUTABLES/APLIC/WEBAPP-RECLAMOS-NG/ -->
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <button id="btnComparar"
+                        class="inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-2.5 rounded-xl shadow hover:bg-blue-700 active:scale-[.99] transition">
+                        <span>Comparar carpetas</span>
+                    </button>
+                    <button id="btnLimpiar"
+                        class="inline-flex items-center gap-2 bg-gray-100 text-gray-800 px-4 py-2.5 rounded-xl border hover:bg-gray-200 active:scale-[.99] transition">Limpiar</button>
+                </div>
+
+                <div id="resultados" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <section class="p-4 border rounded-xl bg-green-50 border-green-200 relative">
+                        <button onclick="copiarTexto('listaNuevos')"
+                            class="absolute top-3 right-3 bg-green-200 text-green-800 px-2 py-1 rounded text-xs hover:bg-green-300">📋
+                            Copiar</button>
+                        <h2 class="font-bold text-lg mb-2 text-green-800">📂 Archivos Nuevos</h2>
+                        <pre id="listaNuevos"
+                            class="bg-white rounded-lg p-2 text-xs font-mono h-64 overflow-auto">(Ninguno)</pre>
+                        <p id="countNuevos" class="mt-2 text-sm text-gray-600">Cantidad: 0</p>
+                    </section>
+                    <section class="p-4 border rounded-xl bg-red-50 border-red-200 relative">
+                        <button onclick="copiarTexto('listaEliminados')"
+                            class="absolute top-3 right-3 bg-red-200 text-red-800 px-2 py-1 rounded text-xs hover:bg-red-300">📋
+                            Copiar</button>
+                        <h2 class="font-bold text-lg mb-2 text-red-800">🗑 Archivos Eliminados</h2>
+                        <pre id="listaEliminados"
+                            class="bg-white rounded-lg p-2 text-xs font-mono h-64 overflow-auto">(Ninguno)</pre>
+                        <p id="countEliminados" class="mt-2 text-sm text-gray-600">Cantidad: 0</p>
+                    </section>
+                    <section class="p-4 border rounded-xl bg-yellow-50 border-yellow-200 relative">
+                        <button onclick="copiarTexto('listaModificados')"
+                            class="absolute top-3 right-3 bg-yellow-200 text-yellow-900 px-2 py-1 rounded text-xs hover:bg-yellow-300">📋
+                            Copiar</button>
+                        <h2 class="font-bold text-lg mb-2 text-yellow-900">✏ Archivos Modificados</h2>
+                        <pre id="listaModificados"
+                            class="bg-white rounded-lg p-2 text-xs font-mono h-64 overflow-auto">(Ninguno)</pre>
+                        <p id="countModificados" class="mt-2 text-sm text-gray-600">Cantidad: 0</p>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="js/index.js"></script>
+</body>
+</html>
